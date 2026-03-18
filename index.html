@@ -1,1 +1,119 @@
 Kuraoka saeka
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>くらおかの自己紹介</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+      background: linear-gradient(to bottom, #ffecd2, #fcb69f);
+      color: #4b2e2e;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px;
+      background: rgba(255, 140, 0, 0.7);
+      color: white;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+
+    header p {
+      margin-top: 10px;
+      font-size: 1.2em;
+    }
+
+    section {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      border-bottom: 2px solid #d2691e;
+      padding-bottom: 5px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      color: #6b4f4f;
+    }
+
+    .leaf {
+      position: fixed;
+      top: -50px;
+      width: 30px;
+      height: 30px;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/4/4f/Maple_leaf.svg') no-repeat center/contain;
+      animation: fall linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>くらおか</h1>
+  <p>秋が好きな高校生の自己紹介ページ 🍁</p>
+</header>
+
+<section>
+  <h2>プロフィール</h2>
+  <p>こんにちは！くらおかです。</p>
+  <p>自然やカフェ巡り、旅行が好きです。</p>
+</section>
+
+<section>
+  <h2>好きなこと</h2>
+  <ul>
+    <li>カフェ巡り ☕</li>
+    <li>旅行 ✈️</li>
+    <li>写真を撮ること 📸</li>
+  </ul>
+</section>
+
+<section>
+  <h2>ひとこと</h2>
+  <p>秋の落ち着いた雰囲気が大好きです。ゆったりした時間を楽しんでいます。</p>
+</section>
+
+<footer>
+  © 2026 くらおか
+</footer>
+
+<script>
+  function createLeaf() {
+    const leaf = document.createElement('div');
+    leaf.classList.add('leaf');
+    leaf.style.left = Math.random() * window.innerWidth + 'px';
+    leaf.style.animationDuration = (3 + Math.random() * 5) + 's';
+    document.body.appendChild(leaf);
+
+    setTimeout(() => {
+      leaf.remove();
+    }, 8000);
+  }
+
+  setInterval(createLeaf, 500);
+</script>
+
+</body>
+</html>
